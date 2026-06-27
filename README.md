@@ -6,7 +6,7 @@
 
 ```bash
 # 一句话装全部
-brew install sd bat fzf ripgrep fd jq
+brew install sd bat fzf ripgrep fd jq gh glab lazygit
 ```
 
 ## 🧰 工具清单
@@ -78,6 +78,84 @@ fd --type f --exclude node_modules
 ```
 
 ### 6. `jq` — JSON 命令行处理
+
+调试 API 响应、处理配置文件必备。
+
+```bash
+# 格式化 JSON
+curl https://api.example.com/data | jq .
+
+# 提取特定字段
+cat package.json | jq '.scripts'
+```
+
+---
+
+## 🧰 Git 平台工具
+
+### 7. `gh` — GitHub CLI (已装)
+
+管理 GitHub 仓库、Issue、PR、Actions。
+
+```bash
+# 创建仓库（就像刚才那样）
+gh repo create tokinonagare/my-repo --public
+
+# 查看 PR 列表
+gh pr list
+
+# 创建 PR
+gh pr create --title "feat: xxx" --body "描述"
+
+# 查看 CI 状态
+gh run list
+```
+
+### 8. `glab` — GitLab CLI
+
+与 `gh` 对标，管理 GitLab 项目、MR、Pipeline。适合公司自建 GitLab。
+
+```bash
+# 登录公司 GitLab
+glab auth login
+
+# 创建 Merge Request（替代那串长长的 SSH 命令）
+glab mr create --title "feat: xxx" --description "描述" --target-branch dev
+
+# 查看 MR 列表
+glab mr list
+
+# 查看 Pipeline 状态
+glab ci status
+
+# 查看 CI 日志
+glab ci view
+```
+
+> 💡 对比：项目里创建 MR 原本要写：
+> ```bash
+> GIT_SSH_COMMAND="ssh -o ConnectTimeout=10" git push origin <branch> -o merge_request.create -o merge_request.target=dev
+> ```
+> 用 `glab` 只需：
+> ```bash
+> git push origin <branch> && glab mr create --target-branch dev
+> ```
+
+### 9. `lazygit` — Git TUI 终端界面
+
+交互式 Git 客户端，告别记命令。
+
+```bash
+# 在项目目录直接启动
+lazygit
+```
+
+支持：
+- 可视化 **暂存/取消暂存** 文件
+- 交互式 **rebase** 挑选提交
+- 分支切换、合并、冲突解决
+- 可视化的 **Stash** 管理
+- 鼠标操作 + 快捷键
 
 调试 API 响应、处理配置文件必备。
 

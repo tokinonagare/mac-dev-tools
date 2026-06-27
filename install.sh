@@ -10,7 +10,7 @@ if ! command -v brew &>/dev/null; then
   exit 1
 fi
 
-TOOLS=(sd bat fzf ripgrep fd jq)
+TOOLS=(sd bat fzf ripgrep fd jq gh glab lazygit)
 
 for tool in "${TOOLS[@]}"; do
   if command -v "$tool" &>/dev/null; then
