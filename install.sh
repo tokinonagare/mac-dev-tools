@@ -31,3 +31,7 @@ done
 
 echo ""
 echo "📖 查看用法: cat README.md"
+echo ""
+echo "⚠️  注意："
+echo "   • glab 需要额外配置 GitLab token 和 CA 证书"
+echo "   • 详见 README.md 的「自签名 SSL 证书配置」章节"
